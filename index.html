@@ -544,6 +544,16 @@
             </label>
           </div>
 
+          <!-- Not-a-guarantee Acknowledgment Checkbox -->
+          <div id="noGuaranteeCheckWrap" class="rounded-xl bg-bark-50 border border-bark-200 p-3.5">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input id="noGuaranteeConfirm" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-bark-400 text-sequoia-700 focus:ring-sequoia-700" />
+              <span class="text-xs text-bark-800 leading-relaxed">
+                I understand this text is not a guarantee of a ride. It will put me in touch with a driver, and no ride is scheduled until it is confirmed with the driver.
+              </span>
+            </label>
+          </div>
+
           <p id="formError" class="hidden text-xs font-semibold text-prius-700 bg-prius-100 border border-prius-700/20 rounded-lg px-3.5 py-2.5"></p>
 
           <button type="submit" class="w-full py-3.5 rounded-lg bg-sequoia-800 hover:bg-sequoia-700 text-bark-50 font-bold text-xs sm:text-sm uppercase brand-track transition shadow-sm">
@@ -814,6 +824,7 @@
     const timingSelect = document.getElementById('timingSelect');
     const paymentSelect = document.getElementById('paymentSelect');
     const adultConfirm = document.getElementById('adultConfirm');
+    const noGuaranteeConfirm = document.getElementById('noGuaranteeConfirm');
     const formError = document.getElementById('formError');
 
     const summaryPrice = document.getElementById('summaryPrice');
@@ -1003,11 +1014,7 @@
       e.preventDefault();
       formError.classList.add('hidden');
 
-      if (!adultConfirm.checked) {
-        formError.textContent = 'Please check the 18+ adult-only & service policy confirmation box to continue.';
-        formError.classList.remove('hidden');
-        return;
-      }
+      if (!validateAcknowledgments()) return;
 
       const text = buildRequestText();
       generatedMessage.textContent = text;
@@ -1016,6 +1023,21 @@
       generatedSummaryWrap.classList.remove('hidden');
       showToast('Request summary ready to copy & send!');
     });
+
+    // Shared validation for Generate, Copy Request Text and Text This Request
+    function validateAcknowledgments() {
+      if (!adultConfirm.checked) {
+        formError.textContent = 'Please check the 18+ adult-only & service policy confirmation box to continue.';
+        formError.classList.remove('hidden');
+        return false;
+      }
+      if (!noGuaranteeConfirm.checked) {
+        formError.textContent = 'Please confirm you understand this is not a guaranteed ride until the driver confirms.';
+        formError.classList.remove('hidden');
+        return false;
+      }
+      return true;
+    }
 
     // Shared builder: single source of truth for the submit handler and the Text button
     function buildRequestText() {
@@ -1042,12 +1064,14 @@
 
       lines.push(`Payment: ${payment}`);
       lines.push(`Est. Total: ${isStore ? `${tier.priceLabel} + cost of item(s)` : tier.priceLabel}`);
+      lines.push('Acknowledged: 18+; not a guarantee of a ride until confirmed by driver');
 
       return lines.join('\n');
     }
 
     // Copy to Clipboard (with sandbox-safe fallback)
     document.getElementById('copyRequestBtn').addEventListener('click', () => {
+      if (!validateAcknowledgments()) return;
       const text = generatedMessage.textContent;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(
@@ -1098,10 +1122,8 @@
       textRequestBtn.addEventListener('click', (e) => {
         formError.classList.add('hidden');
 
-        if (!adultConfirm.checked) {
+        if (!validateAcknowledgments()) {
           e.preventDefault();
-          formError.textContent = 'Please check the 18+ adult-only & service policy confirmation box to continue.';
-          formError.classList.remove('hidden');
           return;
         }
 
