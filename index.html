@@ -577,13 +577,16 @@
             <div id="generatedSummaryWrap" class="hidden mt-5 pt-5 border-t border-bark-800">
               <p class="text-[11px] font-bold uppercase brand-track text-emerald-300 mb-2">Ready-to-Send Booking Text</p>
               <pre id="generatedMessage" class="whitespace-pre-wrap font-sans text-xs bg-bark-950 border border-bark-700 rounded-xl p-3.5 text-bark-100 leading-relaxed"></pre>
-              <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <button id="copyRequestBtn" type="button" class="py-2.5 px-3 rounded-lg bg-sequoia-700 hover:bg-sequoia-600 text-bark-50 text-xs font-bold uppercase tracking-wider transition">
                   Copy Request Text
                 </button>
-                <button id="dispatchInfoBtn" type="button" class="py-2.5 px-3 rounded-lg bg-sierra-800 hover:bg-sierra-700 text-bark-50 text-xs font-bold uppercase tracking-wider transition">
-                  Text / Call Driver
-                </button>
+                <a id="textRequestBtn" href="#" class="py-2.5 px-3 rounded-lg bg-sierra-800 hover:bg-sierra-700 text-bark-50 text-xs font-bold uppercase tracking-wider transition text-center">
+                  Text Request
+                </a>
+                <a id="callDriverBtn" href="#" class="py-2.5 px-3 rounded-lg bg-sierra-700 hover:bg-sierra-600 text-bark-50 text-xs font-bold uppercase tracking-wider transition text-center">
+                  Call
+                </a>
               </div>
             </div>
           </div>
@@ -681,29 +684,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Dispatch Contact Modal -->
-  <div id="phoneModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-bark-950/75 backdrop-blur-sm">
-    <div class="bg-bark-50 rounded-2xl max-w-md w-full p-6 border border-bark-200 shadow-2xl">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <p class="text-[11px] font-bold uppercase brand-track text-sequoia-800">Direct Dispatch Line</p>
-          <h3 class="text-lg font-black uppercase tracking-tight text-bark-900 mt-0.5">Call or Text 24/7</h3>
-        </div>
-        <button id="closeModalBtn" type="button" aria-label="Close modal" class="p-1.5 rounded-lg text-bark-600 hover:bg-bark-200 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="mt-5 flex justify-end gap-2">
-        <button id="modalGoToFormBtn" type="button" class="px-4 py-2.5 rounded-lg bg-sequoia-800 hover:bg-sequoia-700 text-bark-50 text-xs font-bold uppercase tracking-wider transition">
-          Build Request Text
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-bark-950 text-bark-50 border border-bark-700 px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2">
@@ -843,7 +823,6 @@
     const generatedSummaryWrap = document.getElementById('generatedSummaryWrap');
     const generatedMessage = document.getElementById('generatedMessage');
 
-    const phoneModal = document.getElementById('phoneModal');
     const toast = document.getElementById('toast');
     const toastText = document.getElementById('toastText');
     let toastTimer = null;
@@ -1054,6 +1033,8 @@
       lines.push(`Payment: ${payment}`);
 
       generatedMessage.textContent = lines.join('\n');
+      lastRequestText = lines.join('\n');
+      updateTextRequestLink();
       generatedSummaryWrap.classList.remove('hidden');
       showToast('Request summary ready to copy & send!');
     });
@@ -1087,26 +1068,26 @@
       document.body.removeChild(ta);
     }
 
-    // Phone Modal & Live Dispatch Button
-    function openPhoneModal() {
-      if (BUSINESS_CONFIG.phoneDigits) {
-        window.location.href = `sms:${BUSINESS_CONFIG.phoneDigits}`;
-        return;
-      }
-      phoneModal.classList.remove('hidden');
+    // Text / Call Driver
+    const textRequestBtn = document.getElementById('textRequestBtn');
+    const callDriverBtn = document.getElementById('callDriverBtn');
+    let lastRequestText = '';
+
+    function updateTextRequestLink() {
+      if (!textRequestBtn) return;
+      const base = `sms:${BUSINESS_CONFIG.phoneDigits}`;
+      textRequestBtn.href = lastRequestText
+        ? `${base}?&body=${encodeURIComponent(lastRequestText)}`
+        : base;
     }
 
-    document.getElementById('topPhoneBtn').addEventListener('click', openPhoneModal);
-    document.getElementById('dispatchInfoBtn').addEventListener('click', openPhoneModal);
-    document.getElementById('closeModalBtn').addEventListener('click', () => {
-      phoneModal.classList.add('hidden');
-    });
-    document.getElementById('modalGoToFormBtn').addEventListener('click', () => {
-      phoneModal.classList.add('hidden');
-      document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
-    });
-    phoneModal.addEventListener('click', (e) => {
-      if (e.target === phoneModal) phoneModal.classList.add('hidden');
+    if (callDriverBtn) {
+      callDriverBtn.href = `tel:${BUSINESS_CONFIG.phoneDigits}`;
+    }
+    updateTextRequestLink();
+
+    document.getElementById('topPhoneBtn').addEventListener('click', () => {
+      window.location.href = `sms:${BUSINESS_CONFIG.phoneDigits}`;
     });
 
     // Mobile Menu Toggle
