@@ -556,13 +556,10 @@
 
           <p id="formError" class="hidden text-xs font-semibold text-prius-700 bg-prius-100 border border-prius-700/20 rounded-lg px-3.5 py-2.5"></p>
 
-          <button type="submit" class="w-full py-3.5 rounded-lg bg-sequoia-800 hover:bg-sequoia-700 text-bark-50 font-bold text-xs sm:text-sm uppercase brand-track transition shadow-sm">
-            Generate Ready-to-Send Request
-          </button>
-
           <a id="textRequestBtn" href="#" class="block w-full py-3.5 rounded-lg bg-sierra-800 hover:bg-sierra-700 text-bark-50 font-bold text-xs sm:text-sm uppercase brand-track transition shadow-sm text-center">
             Text This Request
           </a>
+          <p class="!mt-2 text-xs text-bark-600 text-center">No charges will be made yet. This is just a request.</p>
         </form>
 
         <!-- Live Estimate & Dispatch Summary Card -->
@@ -1009,19 +1006,9 @@
       renderLoadout();
     });
 
-    // Booking Form Submission
+    // Booking Form: no submit button; block implicit submission (e.g. pressing Enter in a field)
     document.getElementById('bookingForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      formError.classList.add('hidden');
-
-      if (!validateAcknowledgments()) return;
-
-      const text = buildRequestText();
-      generatedMessage.textContent = text;
-      lastRequestText = text;
-      updateTextRequestLink();
-      generatedSummaryWrap.classList.remove('hidden');
-      showToast('Request summary ready to copy & send!');
     });
 
     // Shared validation for Generate, Copy Request Text and Text This Request
