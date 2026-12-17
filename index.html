@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sequoia Runner — 24/7 Flat-Rate Rides &amp; Deliveries | Visalia &amp; 559</title>
+  <link rel="icon" href="logo.jpg" type="image/jpeg" />
+  <meta property="og:image" content="https://sequoiarunner.com/logo.jpg" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -69,6 +71,8 @@
         rgba(28, 22, 18, 0.88) 100%
       );
     }
+    .logo-crop { position: relative; display: block; flex: none; overflow: hidden; background: #FFFFFF; aspect-ratio: 1688 / 998; border-radius: 0.5rem; }
+    .logo-crop img { position: absolute; display: block; max-width: none; width: 121.327%; height: auto; left: -10.664%; top: -53.006%; }
     .toast-enter {
       animation: toastSlide 0.25s ease-out forwards;
     }
@@ -92,6 +96,7 @@
         <button id="topPhoneBtn" type="button" class="font-semibold text-bark-50 hover:text-emerald-300 transition underline underline-offset-4 decoration-bark-600">
           (415) 297-4161
         </button>
+        <a href="mailto:info@sequoiarunner.com" class="font-semibold text-bark-50 hover:text-emerald-300 transition underline underline-offset-4 decoration-bark-600">info@sequoiarunner.com</a>
       </div>
     </div>
   </div>
@@ -100,15 +105,7 @@
   <header class="sticky top-0 z-40 bg-bark-50/95 backdrop-blur border-b border-bark-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-3 group shrink-0">
-        <!-- Minimalist Tree-in-Circle Emblem -->
-        <svg class="w-10 h-10 text-bark-900 group-hover:text-sequoia-800 transition" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="3.2" />
-          <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="1" stroke-opacity="0.35" />
-          <!-- Stylized Giant Sequoia Silhouette -->
-          <path d="M32 12L24 24H28.5L21 35H27L19.5 46H44.5L37 35H43L35.5 24H40L32 12Z" fill="#295A40" />
-          <rect x="29.5" y="45" width="5" height="9" rx="1" fill="#574335" />
-          <line x1="14" y1="50" x2="50" y2="50" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-        </svg>
+        <span class="logo-crop " style="height: 3rem;"><img src="logo.jpg" alt="Sequoia Runner logo" width="2048" height="2048" /></span>
         <div class="leading-tight">
           <span class="block text-sm sm:text-base font-black uppercase brand-track text-bark-900">Sequoia Runner</span>
           <span class="block text-[10px] font-semibold uppercase brand-track-wide text-bark-600">559 Rides &amp; Delivery</span>
@@ -155,6 +152,9 @@
 
     <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-28">
       <div class="max-w-2xl">
+        <div class="mb-6 inline-block rounded-2xl bg-white p-2 shadow-lg">
+          <span class="logo-crop " style="height: 7rem;"><img src="logo.jpg" alt="Sequoia Runner logo" width="2048" height="2048" /></span>
+        </div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bark-950/70 border border-bark-400/30 text-bark-100 text-xs font-bold uppercase brand-track mb-5">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
           Visalia &middot; Central Valley &middot; Sierra Parks
@@ -560,6 +560,7 @@
           <a id="textRequestBtn" href="#" class="block w-full py-3.5 rounded-lg bg-sierra-800 hover:bg-sierra-700 text-bark-50 font-bold text-xs sm:text-sm uppercase brand-track transition shadow-sm text-center">
             Text This Request
           </a>
+          <p class="mt-3 text-xs text-bark-700 text-center">Questions or concerns? Call, text or email us anytime. <a href="mailto:info@sequoiarunner.com" class="font-semibold underline underline-offset-2 hover:text-sequoia-800">info@sequoiarunner.com</a></p>
           <p class="!mt-2 text-xs text-bark-600 text-center">No charges will be made yet. This is just a request. <strong class="text-bark-800">Prices are estimates only.</strong></p>
         </form>
 
@@ -690,6 +691,8 @@
 
       <div class="text-xs text-bark-400 md:text-right space-y-1">
         <p class="text-bark-200 font-semibold">Direct Line: <span id="footerPhoneText">(415) 297-4161</span></p>
+        <p class="text-bark-200">Questions or concerns? Call, text or email us anytime.</p>
+        <p class="text-bark-200 font-semibold">Email: <a href="mailto:info@sequoiarunner.com" class="underline underline-offset-4 decoration-bark-600 hover:text-emerald-300 transition">info@sequoiarunner.com</a></p>
         <p>Independent 1099 Local Ride &amp; Delivery Service &middot; 18+ Adult-Only Rides</p>
       </div>
     </div>
