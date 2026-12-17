@@ -549,6 +549,10 @@
           <button type="submit" class="w-full py-3.5 rounded-lg bg-sequoia-800 hover:bg-sequoia-700 text-bark-50 font-bold text-xs sm:text-sm uppercase brand-track transition shadow-sm">
             Generate Ready-to-Send Request
           </button>
+
+          <a id="textRequestBtn" href="#" class="block w-full py-3.5 rounded-lg bg-sierra-800 hover:bg-sierra-700 text-bark-50 font-bold text-xs sm:text-sm uppercase brand-track transition shadow-sm text-center">
+            Text This Request
+          </a>
         </form>
 
         <!-- Live Estimate & Dispatch Summary Card -->
@@ -577,13 +581,10 @@
             <div id="generatedSummaryWrap" class="hidden mt-5 pt-5 border-t border-bark-800">
               <p class="text-[11px] font-bold uppercase brand-track text-emerald-300 mb-2">Ready-to-Send Booking Text</p>
               <pre id="generatedMessage" class="whitespace-pre-wrap font-sans text-xs bg-bark-950 border border-bark-700 rounded-xl p-3.5 text-bark-100 leading-relaxed"></pre>
-              <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <button id="copyRequestBtn" type="button" class="py-2.5 px-3 rounded-lg bg-sequoia-700 hover:bg-sequoia-600 text-bark-50 text-xs font-bold uppercase tracking-wider transition">
                   Copy Request Text
                 </button>
-                <a id="textRequestBtn" href="#" class="py-2.5 px-3 rounded-lg bg-sierra-800 hover:bg-sierra-700 text-bark-50 text-xs font-bold uppercase tracking-wider transition text-center">
-                  Text Request
-                </a>
                 <a id="callDriverBtn" href="#" class="py-2.5 px-3 rounded-lg bg-sierra-700 hover:bg-sierra-600 text-bark-50 text-xs font-bold uppercase tracking-wider transition text-center">
                   Call
                 </a>
@@ -1008,6 +1009,16 @@
         return;
       }
 
+      const text = buildRequestText();
+      generatedMessage.textContent = text;
+      lastRequestText = text;
+      updateTextRequestLink();
+      generatedSummaryWrap.classList.remove('hidden');
+      showToast('Request summary ready to copy & send!');
+    });
+
+    // Shared builder: single source of truth for the submit handler and the Text button
+    function buildRequestText() {
       const tier = RATE_TIERS.find((t) => t.id === state.selectedDestinationId) || RATE_TIERS[0];
       const isStore = state.serviceType === 'Store Run / Delivery';
       const pickup = pickupInput.value.trim() || 'Visalia (exact address to follow)';
@@ -1018,7 +1029,6 @@
         `SEQUOIA RUNNER REQUEST`,
         `Service: ${state.serviceType}`,
         `Destination: ${tier.name}`,
-        `Est. Flat Rate: ${isStore ? `${tier.priceLabel} + cost of item(s)` : tier.priceLabel}`,
         `Pickup: ${pickup}`,
         `When: ${timing}`,
       ];
@@ -1031,13 +1041,10 @@
       }
 
       lines.push(`Payment: ${payment}`);
+      lines.push(`Est. Total: ${isStore ? `${tier.priceLabel} + cost of item(s)` : tier.priceLabel}`);
 
-      generatedMessage.textContent = lines.join('\n');
-      lastRequestText = lines.join('\n');
-      updateTextRequestLink();
-      generatedSummaryWrap.classList.remove('hidden');
-      showToast('Request summary ready to copy & send!');
-    });
+      return lines.join('\n');
+    }
 
     // Copy to Clipboard (with sandbox-safe fallback)
     document.getElementById('copyRequestBtn').addEventListener('click', () => {
@@ -1085,6 +1092,40 @@
       callDriverBtn.href = `tel:${BUSINESS_CONFIG.phoneDigits}`;
     }
     updateTextRequestLink();
+
+    // One-tap: build, copy, and open a draft text without generating first
+    if (textRequestBtn) {
+      textRequestBtn.addEventListener('click', (e) => {
+        formError.classList.add('hidden');
+
+        if (!adultConfirm.checked) {
+          e.preventDefault();
+          formError.textContent = 'Please check the 18+ adult-only & service policy confirmation box to continue.';
+          formError.classList.remove('hidden');
+          return;
+        }
+
+        const text = buildRequestText();
+        generatedMessage.textContent = text;
+        lastRequestText = text;
+        generatedSummaryWrap.classList.remove('hidden');
+
+        // Set the sms: link (with pre-filled body) BEFORE navigation so it works on iOS & Android
+        textRequestBtn.href = `sms:${BUSINESS_CONFIG.phoneDigits}?&body=${encodeURIComponent(text)}`;
+
+        // Best-effort clipboard copy; do NOT await so the text app opens immediately
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => {},
+            () => fallbackCopy(text)
+          );
+        } else {
+          fallbackCopy(text);
+        }
+
+        showToast('Request copied. Opening your text app...');
+      });
+    }
 
     document.getElementById('topPhoneBtn').addEventListener('click', () => {
       window.location.href = `sms:${BUSINESS_CONFIG.phoneDigits}`;
