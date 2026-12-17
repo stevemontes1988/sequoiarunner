@@ -213,6 +213,7 @@
           <p class="mt-2 text-sm text-bark-700 max-w-xl">
             Every trip starts at a <strong>$20 flat minimum</strong> regardless of distance. Click any destination below to load it directly into the request builder.
           </p>
+          <p class="mt-2 text-sm font-bold text-prius-700 max-w-xl">Prices are estimates only, final price is confirmed by your driver.</p>
         </div>
 
         <!-- Zone Filter Buttons -->
@@ -559,14 +560,14 @@
           <a id="textRequestBtn" href="#" class="block w-full py-3.5 rounded-lg bg-sierra-800 hover:bg-sierra-700 text-bark-50 font-bold text-xs sm:text-sm uppercase brand-track transition shadow-sm text-center">
             Text This Request
           </a>
-          <p class="!mt-2 text-xs text-bark-600 text-center">No charges will be made yet. This is just a request.</p>
+          <p class="!mt-2 text-xs text-bark-600 text-center">No charges will be made yet. This is just a request. <strong class="text-bark-800">Prices are estimates only.</strong></p>
         </form>
 
         <!-- Live Estimate & Dispatch Summary Card -->
         <div class="lg:col-span-5 space-y-4">
           <div class="bg-bark-900 text-bark-100 rounded-2xl p-6 sm:p-7 border border-bark-800">
             <div class="flex items-center justify-between gap-2 pb-4 border-b border-bark-800">
-              <span class="text-xs font-bold uppercase brand-track text-bark-400">Estimated Flat Rate</span>
+              <span class="text-xs font-bold uppercase brand-track text-bark-400">Estimated Price &middot; Estimate Only</span>
               <span id="summaryZoneBadge" class="px-2.5 py-1 rounded bg-sierra-800 text-sky-100 text-[10px] font-bold uppercase tracking-wider">
                 Local
               </span>
@@ -578,6 +579,7 @@
               <p id="summaryNote" class="text-xs text-bark-200/85 mt-1 leading-relaxed">
                 $20 minimum flat rate; capped at $30 anywhere within Visalia city limits.
               </p>
+              <p class="text-xs font-bold text-amber-200 mt-2 leading-relaxed">Estimate only. Final price is confirmed by your driver.</p>
             </div>
 
             <div id="vehicleTipBox" class="rounded-xl bg-bark-800/80 border border-bark-700 p-3.5 text-xs text-bark-200 leading-relaxed">
@@ -1050,7 +1052,7 @@
       }
 
       lines.push(`Payment: ${payment}`);
-      lines.push(`Est. Total: ${isStore ? `${tier.priceLabel} + cost of item(s)` : tier.priceLabel}`);
+      lines.push(`Est. Total: ${isStore ? `${tier.priceLabel} + cost of item(s)` : tier.priceLabel} (estimate only)`);
       lines.push('Acknowledged: 18+; not a guarantee of a ride until confirmed by driver');
 
       return lines.join('\n');
