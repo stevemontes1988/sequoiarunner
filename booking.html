@@ -176,9 +176,10 @@
       max-height: 24em;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: repeat(3, minmax(44px, 1fr));
+      grid-template-rows: repeat(4, minmax(44px, 1fr));
       gap: 0.6em;
     }
+    .tile-wide { grid-column: 1 / -1; }
     .tile {
       box-sizing: border-box;
       min-height: 44px;
@@ -293,7 +294,8 @@
 
     /* Short landscape phones: switch the grid to 3 x 2 and tighten spacing so it still fits. */
     @media (max-height: 480px) and (orientation: landscape) {
-      .pay-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(44px, 1fr)); }
+      .pay-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(44px, 1fr)); }
+      .tile-wide { grid-column: span 2; }
       .top { padding-top: 0.25em; padding-bottom: 0.25em; }
       .main { gap: 0.35em; padding-top: 0.35em; padding-bottom: 0.35em; }
       h1.headline { font-size: 1.6em; }
@@ -340,6 +342,7 @@
           </div>
           <button type="button" class="tile" data-pay="card">Credit Card</button>
           <div class="tile tile-cash">Cash: arranged with the driver</div>
+          <button type="button" class="tile tile-wide" data-pay="chime">Chime</button>
         </div>
       </section>
     </main>
@@ -376,7 +379,7 @@
     //     Zelle has no link; the tile just shows "Send Zelle to: <value>".
     //     Current value: (415) 297-4161.
     // =====================================================================
-    const PAY_LINKS = { venmo: 'https://venmo.com/code?user_id=2776407344152576295&created=1797678718', cashapp: 'https://cash.app/$559visaliaca?qr=1', paypal: 'https://www.paypal.com/qrcodes/p2pqrc/2YBBBCUKGMKYJ', card: '' };
+    const PAY_LINKS = { venmo: 'https://venmo.com/code?user_id=2776407344152576295&created=1797678718', cashapp: '', paypal: 'https://www.paypal.com/qrcodes/p2pqrc/2YBBBCUKGMKYJ', card: '', chime: 'https://app.chime.com/link/qr?u=Steven-Montes-11' };
     const ZELLE_TO = '(415) 297-4161';
 
     (function () {
