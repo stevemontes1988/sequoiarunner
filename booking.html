@@ -336,7 +336,7 @@
           <button type="button" class="tile" data-pay="paypal">PayPal</button>
           <div class="tile tile-zelle" id="zelleTile">
             <span>Zelle</span>
-            <span class="detail" id="zelleDetail">Send to: (add Zelle phone/email)</span>
+            <span class="detail" id="zelleDetail">Send Zelle to: (415) 297-4161</span>
           </div>
           <button type="button" class="tile" data-pay="card">Credit Card</button>
           <div class="tile tile-cash">Cash: arranged with the driver</div>
@@ -373,11 +373,11 @@
     //   - Once filled in, tapping the button opens the link in a new tab
     //     (target=_blank, rel="noopener noreferrer").
     //   - ZELLE_TO: put your Zelle phone number or email between the quotes.
-    //     Zelle has no link; the tile just shows "Send to: <value>".
-    //     While it is '' the tile shows "Send to: (add Zelle phone/email)".
+    //     Zelle has no link; the tile just shows "Send Zelle to: <value>".
+    //     Current value: (415) 297-4161.
     // =====================================================================
     const PAY_LINKS = { venmo: '', cashapp: '', paypal: '', card: '' };
-    const ZELLE_TO = '';
+    const ZELLE_TO = '(415) 297-4161';
 
     (function () {
       'use strict';
@@ -423,8 +423,8 @@
       var zelleDetail = document.getElementById('zelleDetail');
       var zelleValue = String(ZELLE_TO || '').trim();
       zelleDetail.textContent = zelleValue
-        ? 'Send to: ' + zelleValue
-        : 'Send to: (add Zelle phone/email)';
+        ? 'Send Zelle to: ' + zelleValue
+        : 'Send Zelle to: (415) 297-4161';
     })();
   </script>
 </body>
